@@ -19,19 +19,6 @@ public:
         }
         return dp[m][n];
     }
-    void memoization(vector<vector<int>>& dp, string& s, string& t, int x, int y){
-        if(y == t.size()){
-            result++;
-            dp[x][y] = result;
-            return;
-        }
-        if(x == s.size() || dp[x][y] != -1) return;
-        if(s[x] == t[y]){
-            memoization(dp, s, t, x + 1, y + 1);
-            memoization(dp, s, t, x + 1, y);
-        }
-        else memoization(dp, s, t, x + 1, y);
-    }
     void recursive(string& s, string& t, int indexs, int indext) {
         if (indext == t.size()){
             result++;
